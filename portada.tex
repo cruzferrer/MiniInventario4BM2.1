@@ -1,0 +1,172 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{mdframed}
+\usepackage{tabularx}
+
+\geometry{
+  top=2cm, bottom=2cm,
+  left=2.5cm, right=2.5cm
+}
+
+% ─── Colores IPN ───────────────────────────────────────────────────
+\definecolor{ipnguinda}{RGB}{108,0,38}
+\definecolor{ipndark}{RGB}{70,0,25}
+\definecolor{ipngold}{RGB}{180,140,0}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{darktext}{RGB}{30,30,30}
+
+% ─── Hyperref config ───────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  urlcolor=ipnguinda,
+  linkcolor=ipnguinda,
+  pdftitle={MiniInventario 4BM2 - Portada},
+  pdfauthor={Cruz Ferrer - ESCOM IPN}
+}
+
+\pagestyle{empty}
+
+\begin{document}
+
+% ══════════════════════════════════════════════════════════════════
+%  BARRA SUPERIOR GUINDA
+% ══════════════════════════════════════════════════════════════════
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[ipnguinda] (current page.north west) rectangle +(\paperwidth,-1.4cm);
+  \fill[ipngold]   (current page.north west) ++(0,-1.4cm) rectangle +(\paperwidth,-0.18cm);
+\end{tikzpicture}
+
+\vspace*{0.8cm}
+
+% ══════════════════════════════════════════════════════════════════
+%  ENCABEZADO INSTITUCIONAL
+% ══════════════════════════════════════════════════════════════════
+\begin{center}
+
+  % Logos y nombre institucional
+  \begin{tabular}{ccc}
+    % Escudo IPN (descargado de ipn.mx)
+    \includegraphics[width=2.2cm]{ipn_logo.png}
+    &
+    \begin{minipage}{9cm}
+      \centering
+      {\color{ipnguinda}\fontsize{13}{15}\selectfont\textbf{
+        INSTITUTO POLITÉCNICO NACIONAL
+      }}\\[4pt]
+      {\color{darktext}\fontsize{10}{12}\selectfont
+        Escuela Superior de Cómputo
+      }\\[2pt]
+      {\color{darktext}\fontsize{8.5}{10}\selectfont
+        Ingeniería en Sistemas Computacionales
+      }
+    \end{minipage}
+    &
+    % Escudo ESCOM
+    \includegraphics[width=2.2cm]{escom_logo.png}
+  \end{tabular}
+
+  \vspace{0.3cm}
+  \textcolor{ipngold}{\rule{\linewidth}{1.5pt}}
+  \vspace{0.6cm}
+
+  % ── Asignatura ─────────────────────────────────────────────────
+  {\color{ipnguinda}\fontsize{11}{13}\selectfont\textbf{
+    Programación Web
+  }}\\[6pt]
+  {\color{darktext}\fontsize{9}{11}\selectfont
+    Unidad de Aprendizaje: Tecnologías Web
+  }
+
+  \vspace{1cm}
+
+  % ── Título del Proyecto ────────────────────────────────────────
+  \begin{mdframed}[
+    linecolor=ipnguinda,
+    linewidth=2pt,
+    roundcorner=8pt,
+    backgroundcolor=lightgray,
+    innertopmargin=18pt,
+    innerbottommargin=18pt,
+    innerleftmargin=20pt,
+    innerrightmargin=20pt
+  ]
+    {\color{ipnguinda}\fontsize{18}{22}\selectfont\bfseries
+      MiniInventario 4BM2
+    }\\[8pt]
+    {\color{darktext}\fontsize{11}{14}\selectfont
+      Integración Backend + Frontend\\
+      Último ejercicio de clase
+    }\\[10pt]
+    {\color{ipngold}\fontsize{9}{11}\selectfont
+      \textit{Spring Boot 4 · REST API · Angular 18 · Material Design}
+    }
+  \end{mdframed}
+
+  \vspace{1.2cm}
+
+  % ── Datos del proyecto ─────────────────────────────────────────
+  \begin{tabular}{@{}ll@{}}
+    \textbf{\color{ipnguinda}Alumno:}      & Cruz Ferrer \\[4pt]
+    \textbf{\color{ipnguinda}Grupo:}       & 4BM2 \\[4pt]
+    \textbf{\color{ipnguinda}Profesor:}    & --- \\[4pt]
+    \textbf{\color{ipnguinda}Semestre:}    & 2025--2026 / Semestre Par \\[4pt]
+    \textbf{\color{ipnguinda}Fecha:}       & 24 de junio de 2026 \\
+  \end{tabular}
+
+  \vspace{1.4cm}
+  \textcolor{ipngold}{\rule{\linewidth}{1pt}}
+  \vspace{0.8cm}
+
+  % ── Enlace GitHub ──────────────────────────────────────────────
+  {\color{ipnguinda}\fontsize{12}{14}\selectfont\textbf{
+    Repositorio de Código Fuente
+  }}\\[10pt]
+
+  \begin{mdframed}[
+    linecolor=ipngold,
+    linewidth=1.5pt,
+    roundcorner=6pt,
+    backgroundcolor=lightgray,
+    innertopmargin=14pt,
+    innerbottommargin=14pt,
+    innerleftmargin=16pt,
+    innerrightmargin=16pt
+  ]
+    \centering
+    {\fontsize{10}{13}\selectfont
+      \textbf{GitHub:}\\[6pt]
+      \href{https://github.com/cruzferrer/MiniInventario4BM2.1}{%
+        \texttt{\color{ipnguinda}https://github.com/cruzferrer/MiniInventario4BM2.1}
+      }
+    }\\[10pt]
+    {\color{darktext}\fontsize{9}{11}\selectfont
+      \begin{tabular}{ll}
+        \textbf{/BACK} & Backend Spring Boot (API REST, PostgreSQL, Swagger) \\
+        \textbf{/FRONT} & Frontend Angular 18 (Material Design, Dark Theme) \\
+      \end{tabular}
+    }
+  \end{mdframed}
+
+\end{center}
+
+% ══════════════════════════════════════════════════════════════════
+%  BARRA INFERIOR GUINDA
+% ══════════════════════════════════════════════════════════════════
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[ipngold]   (current page.south west) ++(0,1.0cm) rectangle +(\paperwidth,0.18cm);
+  \fill[ipnguinda] (current page.south west) rectangle +(\paperwidth,1.0cm);
+  \node[white, font=\small] at (current page.south) [yshift=0.52cm]
+    {Instituto Politécnico Nacional · ESCOM · 2026};
+\end{tikzpicture}
+
+\end{document}
