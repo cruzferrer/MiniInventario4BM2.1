@@ -1,0 +1,183 @@
+@use '@angular/material' as mat;
+
+// ─── Google Fonts ────────────────────────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+// ─── Color Palette ───────────────────────────────────────────────────────────
+$primary-violet: #6C63FF;
+$accent-cyan: #00D9FF;
+$danger: #FF4757;
+$success: #2ED573;
+$warning: #FFA502;
+
+$bg-dark: #0D0D1A;
+$bg-card: #13132A;
+$bg-surface: #1A1A35;
+$bg-surface2: #1E1E40;
+$border-color: rgba(108, 99, 255, 0.2);
+$text-primary: #F0F0FF;
+$text-secondary: #8888BB;
+$text-muted: #555577;
+
+// ─── Reset & Base ────────────────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: $bg-dark;
+  color: $text-primary;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ─── Scrollbar ───────────────────────────────────────────────────────────────
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: $bg-dark; }
+::-webkit-scrollbar-thumb { background: $primary-violet; border-radius: 3px; }
+
+// ─── Angular Material Theme Override (Dark) ──────────────────────────────────
+html {
+  color-scheme: dark;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  background: $bg-surface !important;
+  border: 1px solid $border-color !important;
+  border-radius: 16px !important;
+}
+
+.mat-mdc-form-field {
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__leading,
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__notch,
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing {
+    border-color: $border-color !important;
+  }
+  .mdc-text-field--focused .mdc-notched-outline__leading,
+  .mdc-text-field--focused .mdc-notched-outline__notch,
+  .mdc-text-field--focused .mdc-notched-outline__trailing {
+    border-color: $primary-violet !important;
+  }
+  input, textarea, .mat-mdc-select-value {
+    color: $text-primary !important;
+  }
+  .mat-mdc-floating-label { color: $text-secondary !important; }
+}
+
+.mat-mdc-option {
+  background: $bg-surface2 !important;
+  color: $text-primary !important;
+  &:hover, &.mdc-list-item--selected { background: $bg-surface !important; color: $primary-violet !important; }
+}
+.mat-mdc-select-panel { background: $bg-surface2 !important; border: 1px solid $border-color !important; }
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: #{$bg-surface2};
+  --mdc-snackbar-supporting-text-color: #{$text-primary};
+  border-radius: 10px !important;
+  border: 1px solid $border-color;
+}
+
+.mat-mdc-table {
+  background: transparent !important;
+}
+
+.mat-mdc-paginator {
+  background: transparent !important;
+  color: $text-secondary !important;
+}
+
+// ─── Utility Classes ─────────────────────────────────────────────────────────
+.glass-card {
+  background: rgba(19, 19, 42, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid $border-color;
+  border-radius: 16px;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, $primary-violet, $accent-cyan);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, $primary-violet, #8B7CF8) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  transition: all 0.3s ease !important;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 99, 255, 0.4) !important;
+  }
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, $danger, #FF6B7A) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+  &:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4) !important; }
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  &.badge-success { background: rgba(46, 213, 115, 0.15); color: $success; border: 1px solid rgba(46, 213, 115, 0.3); }
+  &.badge-warning { background: rgba(255, 165, 2, 0.15); color: $warning; border: 1px solid rgba(255, 165, 2, 0.3); }
+  &.badge-danger  { background: rgba(255, 71, 87, 0.15);  color: $danger;  border: 1px solid rgba(255, 71, 87, 0.3); }
+  &.badge-info    { background: rgba(0, 217, 255, 0.15);  color: $accent-cyan; border: 1px solid rgba(0, 217, 255, 0.3); }
+}
+
+.page-header {
+  margin-bottom: 28px;
+  h1 { font-size: 28px; font-weight: 700; }
+  p  { color: $text-secondary; font-size: 14px; margin-top: 4px; }
+}
+
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+// ─── Animations ──────────────────────────────────────────────────────────────
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.fade-in-up { animation: fadeInUp 0.5s ease both; }
+
+.loading-shimmer {
+  background: linear-gradient(90deg, $bg-surface 25%, $bg-surface2 50%, $bg-surface 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
